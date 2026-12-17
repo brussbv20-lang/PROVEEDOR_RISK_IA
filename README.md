@@ -38,4 +38,4 @@ Los modelos obligatorios son Decision Tree, Random Forest y SVM. La inferencia p
 
 ## Estado
 
-Sincronización de Backend 1.8 y Frontend 1.3 en curso. Antes de producción deben ejecutarse pruebas integrales, compilación del frontend, migración sobre PostgreSQL y validación real del despliegue.
+Backend 1.8 y Frontend 1.3 sincronizados en el repositorio. La validación final de producción sigue pendiente: ejecutar la suite desde el checkout, compilar el frontend, probar migraciones en PostgreSQL y verificar el despliegue real. Consulta docs/ESTADO_PROYECTO.md.
