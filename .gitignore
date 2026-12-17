@@ -1,9 +1,10 @@
-# Secrets and local environment
+# Secrets
 .env
 .env.*
 !.env.example
 !frontend/.env.example
 !frontend/.env.production.example
+# Python
 .venv/
 venv/
 __pycache__/
@@ -11,6 +12,9 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.coverage
+htmlcov/
+# Local databases and ML binaries
 *.db
 *.sqlite
 *.sqlite3
@@ -18,17 +22,25 @@ __pycache__/
 *.pkl
 *.pickle
 *.onnx
+ml_artifacts/**/model.*
+ml_artifacts/registry.json
+ml_artifacts/metrics.json
+# Node/Vercel
 node_modules/
 dist/
 .vercel/
 npm-debug.log*
+# Editors / OS
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
+# GORELL datasets and derived records: never publish in this public repository
 data/original/*
 !data/original/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
 data/training/*
 !data/training/.gitkeep
+data/reports/*
+!data/reports/.gitkeep
