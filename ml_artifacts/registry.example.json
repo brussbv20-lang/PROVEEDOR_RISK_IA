@@ -1,0 +1,9 @@
+{
+  "status": "NOT_VALIDATED",
+  "models": {
+    "decision_tree": {"approved_for_inference": false, "artifact": null, "sha256": null},
+    "random_forest": {"approved_for_inference": false, "artifact": null, "sha256": null},
+    "svm": {"approved_for_inference": false, "artifact": null, "sha256": null}
+  },
+  "note": "No activar inferencia hasta contar con etiquetas humanas validadas, evaluación reproducible y artefactos verificados."
+}
