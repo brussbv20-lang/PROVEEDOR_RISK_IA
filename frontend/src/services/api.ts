@@ -1,4 +1,5 @@
-const API_BASE=(import.meta.env.VITE_API_URL?.trim().replace(/\/$/,'')||'/api/v1')
+const API_ORIGIN=import.meta.env.VITE_API_URL?.trim().replace(/\/$/,'')
+const API_BASE=API_ORIGIN?`${API_ORIGIN}/api/v1`:'/api/v1'
 const TOKEN_KEY='provider_risk_token'
 export const getToken=()=>localStorage.getItem(TOKEN_KEY)
 export const setToken=(token:string)=>localStorage.setItem(TOKEN_KEY,token)
