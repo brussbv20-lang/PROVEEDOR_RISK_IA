@@ -44,7 +44,7 @@ alembic upgrade head
 
 Crea el primer administrador mediante variables de entorno temporales ADMIN_EMAIL y ADMIN_PASSWORD y ejecuta:
 
-python -m scripts.create_admin
+python scripts/create_admin.py
 
 No existe una cuenta ni contraseña predeterminada. Retira las variables temporales después de crear el usuario.
 
