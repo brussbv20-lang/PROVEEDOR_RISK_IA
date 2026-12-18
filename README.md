@@ -39,3 +39,7 @@ Los modelos obligatorios son Decision Tree, Random Forest y SVM. La inferencia p
 ## Estado
 
 Backend 1.8 y Frontend 1.3 sincronizados en el repositorio. La validación final de producción sigue pendiente: ejecutar la suite desde el checkout, compilar el frontend, probar migraciones en PostgreSQL y verificar el despliegue real. Consulta docs/ESTADO_PROYECTO.md.
+
+## Documentación académica
+
+- [Informe académico alineado con la rúbrica de Desarrollo de Aplicación ML](docs/INFORME_ACADEMICO_RUBRICA_ML.md)
