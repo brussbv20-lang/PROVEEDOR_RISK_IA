@@ -1,10 +1,18 @@
+from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from app.core.config import APP_NAME, API_PREFIX, ENVIRONMENT, CORS_ORIGINS, TRUSTED_HOSTS
 from app.api.routes import auth, health, providers, dashboard, ml, sanctions, admin, reports
+from app.services.admin_bootstrap import bootstrap_admin
 
-app = FastAPI(title=APP_NAME, version="0.4.0", description="API para análisis histórico de sanciones GORELL. Los antecedentes describen datos históricos y no representan probabilidades de incumplimiento futuro.", docs_url=None if ENVIRONMENT == "production" else "/docs", redoc_url=None if ENVIRONMENT == "production" else "/redoc", openapi_url=None if ENVIRONMENT == "production" else "/openapi.json")
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Optional: creates the initial admin once; never overwrites an existing account.
+    bootstrap_admin()
+    yield
+
+app = FastAPI(lifespan=lifespan, title=APP_NAME, version="0.4.0", description="API para análisis histórico de sanciones GORELL. Los antecedentes describen datos históricos y no representan probabilidades de incumplimiento futuro.", docs_url=None if ENVIRONMENT == "production" else "/docs", redoc_url=None if ENVIRONMENT == "production" else "/redoc", openapi_url=None if ENVIRONMENT == "production" else "/openapi.json")
 app.add_middleware(CORSMiddleware, allow_origins=CORS_ORIGINS, allow_credentials=True, allow_methods=["GET","POST","PUT","PATCH","DELETE","OPTIONS"], allow_headers=["Authorization","Content-Type","Accept","X-Request-ID"], expose_headers=["Content-Disposition","X-Request-ID"])
 if TRUSTED_HOSTS:
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=TRUSTED_HOSTS)
