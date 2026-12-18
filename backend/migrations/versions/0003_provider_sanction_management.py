@@ -1,7 +1,7 @@
 """Campos de proveedores/sanciones y clave idempotente de importación."""
 from alembic import op
 import sqlalchemy as sa
-revision="0003_provider_sanction_management";down_revision="0002_auth_security";branch_labels=None;depends_on=None
+revision="0003_provider_sanctions";down_revision="0002_auth_security";branch_labels=None;depends_on=None
 def upgrade():
     for name,typ in [("department",sa.String(100)),("province",sa.String(100)),("district",sa.String(100)),("ubigeo",sa.String(6))]:
         op.add_column("providers",sa.Column(name,typ,nullable=True))
